@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -29,10 +30,9 @@
                 <a class="navbar-item" href="products.html">Produits</a>
                 <a class="navbar-item" href="cart.html">Panier</a>
                 <a class="navbar-item" href="checkout.html">Commande</a>
+                <a class="navbar-item" href="portfolio.html">Portfolio</a>
             </div>
         </div>
-        <a class="navbar-item" href="portfolio.html">Portfolio</a>
-        <div class="navbar-end"></div>
     </nav>
 
     <!-- Shopping Cart -->
@@ -95,18 +95,39 @@
 
                 container.innerHTML += `
                     <div class="box">
+
                         <h3 class="title is-5">${product.name}</h3>
 
                         <p>Prix : ${product.price} DT</p>
 
-                        <p>Quantité : ${product.quantity}</p>
+                        <p class="mb-3">
+                            Quantité :
 
-                        <p>Sous-total : ${subtotal} DT</p>
+                            <button class="button is-small is-danger"
+                            onclick="changeQuantity(${index}, -1)">
+                                -
+                            </button>
+
+                            <strong class="mx-2">
+                                ${product.quantity}
+                            </strong>
+
+                            <button class="button is-small is-success"
+                            onclick="changeQuantity(${index}, 1)">
+                                +
+                            </button>
+
+                        </p>
+
+                        <p class="mb-3">
+                            Sous-total : ${subtotal} DT
+                        </p>
 
                         <button class="button is-danger is-small"
                         onclick="removeProduct(${index})">
                             Supprimer
                         </button>
+
                     </div>
                 `;
             });
@@ -114,6 +135,24 @@
             document.getElementById("total").textContent = total;
         }
 
+        // Augmenter ou diminuer la quantité
+        function changeQuantity(index, value) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart[index].quantity += value;
+
+            // Si la quantité devient 0, supprimer le produit
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            displayCart();
+        }
+
+        // Supprimer un produit
         function removeProduct(index) {
 
             let cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -125,6 +164,7 @@
             displayCart();
         }
 
+        // Vider le panier
         function clearCart() {
 
             localStorage.removeItem("cart");
@@ -136,5 +176,7 @@
 
     </script>
 
+</body>
+</html>
 </body>
 </html>
