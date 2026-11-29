@@ -160,14 +160,11 @@
                 return;
             }
 
-            // Confirmation de la commande
-            alert("Votre commande a été confirmée avec succès !");
+// Vider le panier
+localStorage.removeItem("cart");
 
-            // Vider le panier
-            localStorage.removeItem("cart");
-
-            // Retour à l'accueil
-            window.location.href = "index.html";
+// Aller vers la page de confirmation
+window.location.assign("./confirmation.html");
         });
     </script>
 
