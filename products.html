@@ -1,20 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nos Produits - TechStore</title>
+
+    <title>TechStore - Produits</title>
 
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- Navbar -->
     <nav class="navbar is-dark">
         <div class="navbar-brand">
             <a class="navbar-item" href="index.html">
@@ -28,14 +30,14 @@
                 <a class="navbar-item" href="products.html">Produits</a>
                 <a class="navbar-item" href="cart.html">Panier</a>
                 <a class="navbar-item" href="checkout.html">Commande</a>
+                <a class="navbar-item" href="portfolio.html">Portfolio</a>
             </div>
         </div>
-        <a class="navbar-item" href="portfolio.html">Portfolio</a>
-        <div class="navbar-end"></div>
     </nav>
 
-    <!-- TITRE -->
+    <!-- Products -->
     <section class="section">
+
         <div class="container">
 
             <h1 class="title has-text-centered">
@@ -43,166 +45,186 @@
             </h1>
 
             <p class="subtitle has-text-centered">
-                Découvrez notre collection de produits électroniques
+                Découvrez nos meilleurs produits électroniques.
             </p>
 
-            <!-- PRODUITS -->
-            <div class="columns is-multiline">
+            <!-- Search and Filter -->
+            <div class="columns mb-5">
 
-                <!-- 1 Montre Femme -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <div class="column is-8">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="input"
+                        placeholder="Rechercher un produit..."
+                        onkeyup="filterProducts()">
+                </div>
+
+                <div class="column is-4">
+                    <div class="select is-fullwidth">
+                        <select id="categoryFilter"
+                                onchange="filterProducts()">
+
+                            <option value="all">Toutes les catégories</option>
+                            <option value="montre">Montres</option>
+                            <option value="ordinateur">Ordinateurs</option>
+                            <option value="smartphone">Smartphones</option>
+
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Product Cards -->
+            <div class="columns is-multiline" id="productsContainer">
+
+                <!-- Produit 1 -->
+                <div class="column is-3 product-card" data-category="montre">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="Montre Femme (1).webp"
-                                     alt="Montre Femme">
+                            <figure class="image is-4by3">
+                                <img src="Montre Femme (1).webp" alt="Montre Femme">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">Montre Femme</h2>
-                            <p class="price">90 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('Montre Femme', 90)">
+                            <h3 class="title is-5">Montre Femme</h3>
+                            <p class="has-text-weight-bold">90 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('Montre Femme', 90)">
                                 Ajouter au panier
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 2 Montre Homme -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <!-- Produit 2 -->
+                <div class="column is-3 product-card" data-category="montre">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="Montre homme.jpg"
-                                     alt="Montre Homme">
+                            <figure class="image is-4by3">
+                                <img src="Montre homme.jpg" alt="Montre Homme">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">Montre Homme</h2>
-                            <p class="price">110 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('Montre Homme', 110)">
+                            <h3 class="title is-5">Montre Homme</h3>
+                            <p class="has-text-weight-bold">110 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('Montre Homme', 110)">
                                 Ajouter au panier
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3 PC Gaming -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <!-- Produit 3 -->
+                <div class="column is-3 product-card" data-category="ordinateur">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="PC Gaming.jpg"
-                                     alt="PC Gaming">
+                            <figure class="image is-4by3">
+                                <img src="PC Gaming.jpg" alt="PC Gaming">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">PC Gaming</h2>
-                            <p class="price">4000 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('PC Gaming', 4000)">
+                            <h3 class="title is-5">PC Gaming</h3>
+                            <p class="has-text-weight-bold">4000 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('PC Gaming', 4000)">
                                 Ajouter au panier
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4 PC Gaming Pro -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <!-- Produit 4 -->
+                <div class="column is-3 product-card" data-category="ordinateur">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="PC Gaming (2).jpg"
-                                     alt="PC Gaming Pro">
+                            <figure class="image is-4by3">
+                                <img src="PC Gaming (2).jpg" alt="PC Gaming Pro">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">PC Gaming Pro</h2>
-                            <p class="price">3500 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('PC Gaming Pro', 3500)">
+                            <h3 class="title is-5">PC Gaming Pro</h3>
+                            <p class="has-text-weight-bold">3500 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('PC Gaming Pro', 3500)">
                                 Ajouter au panier
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 5 PC Portable -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <!-- Produit 5 -->
+                <div class="column is-3 product-card" data-category="ordinateur">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="PC Portable.jpg"
-                                     alt="PC Portable">
+                            <figure class="image is-4by3">
+                                <img src="PC Portable.jpg" alt="PC Portable">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">PC Portable</h2>
-                            <p class="price">1750 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('PC Portable', 1750)">
+                            <h3 class="title is-5">PC Portable</h3>
+                            <p class="has-text-weight-bold">1750 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('PC Portable', 1750)">
                                 Ajouter au panier
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 6 PC Portable Pro -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <!-- Produit 6 -->
+                <div class="column is-3 product-card" data-category="ordinateur">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="PC Portable.png"
-                                     alt="PC Portable Pro">
+                            <figure class="image is-4by3">
+                                <img src="PC Portable.png" alt="PC Portable Pro">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">PC Portable Pro</h2>
-                            <p class="price">1600 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('PC Portable Pro', 1600)">
+                            <h3 class="title is-5">PC Portable Pro</h3>
+                            <p class="has-text-weight-bold">1600 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('PC Portable Pro', 1600)">
                                 Ajouter au panier
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 7 Samsung -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <!-- Produit 7 -->
+                <div class="column is-3 product-card" data-category="smartphone">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="Samsung Galaxy Z Flip6.webp"
-                                     alt="Samsung Galaxy Z Flip6">
+                            <figure class="image is-4by3">
+                                <img src="Samsung Galaxy Z Flip6.webp" alt="Samsung Galaxy Z Flip6">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">Samsung Galaxy Z Flip6</h2>
-                            <p class="price">3499 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('Samsung Galaxy Z Flip6', 3499)">
+                            <h3 class="title is-5">Samsung Galaxy Z Flip6</h3>
+                            <p class="has-text-weight-bold">3499 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('Samsung Galaxy Z Flip6', 3499)">
                                 Ajouter au panier
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 8 iPhone -->
-                <div class="column is-one-quarter">
-                    <div class="card product-card">
+                <!-- Produit 8 -->
+                <div class="column is-3 product-card" data-category="smartphone">
+                    <div class="card">
                         <div class="card-image">
-                            <figure class="image">
-                                <img src="iPhone 12.jpg"
-                                     alt="iPhone 12">
+                            <figure class="image is-4by3">
+                                <img src="iPhone 12.jpg" alt="iPhone 12">
                             </figure>
                         </div>
                         <div class="card-content has-text-centered">
-                            <h2 class="title is-5">iPhone 12 - 256 Go</h2>
-                            <p class="price">2750 DT</p>
-                            <button class="button is-primary"
-                                onclick="addToCart('iPhone 12 - 256 Go', 2750)">
+                            <h3 class="title is-5">iPhone 12 - 256 Go</h3>
+                            <p class="has-text-weight-bold">2750 DT</p>
+                            <button class="button is-primary is-fullwidth"
+                            onclick="addToCart('iPhone 12 - 256 Go', 2750)">
                                 Ajouter au panier
                             </button>
                         </div>
@@ -210,20 +232,26 @@
                 </div>
 
             </div>
+
+            <p id="noResults" class="notification is-warning has-text-centered"
+               style="display:none;">
+                Aucun produit trouvé.
+            </p>
+
         </div>
+
     </section>
 
-    <!-- FOOTER -->
+    <!-- Footer -->
     <footer class="footer">
         <div class="content has-text-centered">
-            <p>
-                © 2026 <strong>TechStore</strong> - Tous droits réservés.
-            </p>
+            © 2026 TechStore - Tous droits réservés.
         </div>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
+
+        // Ajouter un produit au panier
         function addToCart(name, price) {
 
             let cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -244,6 +272,43 @@
 
             alert("Produit ajouté au panier !");
         }
+
+        // Recherche et filtrage des produits
+        function filterProducts() {
+
+            let search = document.getElementById("searchInput")
+                          .value.toLowerCase();
+
+            let category = document.getElementById("categoryFilter").value;
+
+            let products = document.querySelectorAll(".product-card");
+
+            let count = 0;
+
+            products.forEach(product => {
+
+                let name = product.querySelector(".title").textContent.toLowerCase();
+
+                let productCategory = product.dataset.category;
+
+                let matchSearch = name.includes(search);
+
+                let matchCategory =
+                    category === "all" || productCategory === category;
+
+                if (matchSearch && matchCategory) {
+                    product.style.display = "";
+                    count++;
+                } else {
+                    product.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noResults").style.display =
+                count === 0 ? "block" : "none";
+        }
+
     </script>
 
 </body>
