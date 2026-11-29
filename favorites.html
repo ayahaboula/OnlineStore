@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Favoris - TechStore</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar is-dark">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">TechStore</a>
+    </div>
+
+    <div class="navbar-menu is-active">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">Accueil</a>
+            <a class="navbar-item" href="products.html">Produits</a>
+            <a class="navbar-item" href="cart.html">Panier</a>
+            <a class="navbar-item" href="favorites.html">Mes Favoris ❤️</a>
+        </div>
+
+        <div class="navbar-end">
+            <a class="navbar-item" href="portfolio.html">Portfolio</a>
+        </div>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container">
+
+        <h1 class="title has-text-centered">
+            ❤️ Mes Produits Favoris
+        </h1>
+
+        <div id="favorites-list" class="columns is-multiline"></div>
+
+        <p id="empty-message" class="has-text-centered">
+            Vous n'avez aucun produit dans vos favoris.
+        </p>
+
+        <div class="has-text-centered mt-5">
+            <a href="products.html" class="button is-primary">
+                Continuer mes achats
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer has-text-centered">
+    <p>© 2026 TechStore - Tous droits réservés</p>
+</footer>
+
+<script>
+
+function displayFavorites() {
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    let container = document.getElementById("favorites-list");
+    let message = document.getElementById("empty-message");
+
+    container.innerHTML = "";
+
+    if (favorites.length === 0) {
+        message.style.display = "block";
+        return;
+    }
+
+    message.style.display = "none";
+
+    favorites.forEach((product, index) => {
+
+        container.innerHTML += `
+            <div class="column is-4">
+                <div class="card">
+
+                    <div class="card-image">
+                        <figure class="image is-4by3">
+                            <img src="${product.image}" alt="${product.name}">
+                        </figure>
+                    </div>
+
+                    <div class="card-content has-text-centered">
+
+                        <p class="title is-5">${product.name}</p>
+
+                        <p class="subtitle is-6">
+                            ${product.price} DT
+                        </p>
+
+                        <button class="button is-danger is-fullwidth"
+                                onclick="removeFavorite(${index})">
+                            Retirer des favoris ❤️
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function removeFavorite(index) {
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    favorites.splice(index, 1);
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+
+    displayFavorites();
+}
+
+displayFavorites();
+
+</script>
+
+</body>
+</html>

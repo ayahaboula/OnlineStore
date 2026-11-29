@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Détails du produit</title>
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar is-dark">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="index.html">
+                <strong>TechStore</strong>
+            </a>
+        </div>
+
+        <div class="navbar-menu is-active">
+            <div class="navbar-end">
+                <a class="navbar-item" href="index.html">Accueil</a>
+                <a class="navbar-item" href="products.html">Produits</a>
+                <a class="navbar-item" href="cart.html">Panier</a>
+                <a class="navbar-item" href="favorites.html">❤️ Favoris</a>
+                <a class="navbar-item" href="portfolio.html">Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+
+            <div id="productDetails"></div>
+
+            <hr>
+
+            <h2 class="title is-3">⭐ Avis et évaluations</h2>
+
+            <div class="box">
+                <h3 class="title is-5">Donner votre avis</h3>
+
+                <form id="reviewForm">
+
+                    <div class="field">
+                        <label class="label">Votre nom</label>
+                        <div class="control">
+                            <input class="input" type="text"
+                                id="reviewName"
+                                placeholder="Votre nom"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Votre note</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="reviewRating" required>
+                                    <option value="">Choisir une note</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                                    <option value="4">⭐⭐⭐⭐ - Très bien</option>
+                                    <option value="3">⭐⭐⭐ - Bien</option>
+                                    <option value="2">⭐⭐ - Moyen</option>
+                                    <option value="1">⭐ - Mauvais</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Votre commentaire</label>
+                        <div class="control">
+                            <textarea class="textarea"
+                                id="reviewComment"
+                                placeholder="Écrire votre commentaire..."
+                                required></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="button is-primary">
+                        Envoyer mon avis
+                    </button>
+
+                </form>
+            </div>
+
+            <h3 class="title is-4 mt-5">Avis des clients</h3>
+
+            <div id="reviewsList"></div>
+
+            <a href="products.html" class="button is-link mt-4">
+                Retour aux produits
+            </a>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="content has-text-centered">
+            © 2026 TechStore - Tous droits réservés.
+        </div>
+    </footer>
+
+    <script>
+
+        // Liste des produits
+        const products = [
+            {
+                name: "Montre Femme",
+                price: 90,
+                image: "images/Montre Femme (1).webp",
+                category: "Montres",
+                description: "Une montre élégante pour femme."
+            },
+            {
+                name: "Montre Homme",
+                price: 110,
+                image: "images/Montre homme.jpg",
+                category: "Montres",
+                description: "Une montre moderne pour homme."
+            },
+            {
+                name: "PC Gaming",
+                price: 4000,
+                image: "images/PC Gaming.jpg",
+                category: "Ordinateurs",
+                description: "Un ordinateur conçu pour le gaming."
+            },
+            {
+                name: "PC Gaming Pro",
+                price: 3500,
+                image: "images/PC Gaming (2).jpg",
+                category: "Ordinateurs",
+                description: "Un PC Gaming performant."
+            },
+            {
+                name: "PC Portable",
+                price: 1750,
+                image: "images/PC Portable.jpg",
+                category: "Ordinateurs",
+                description: "Un ordinateur portable pratique."
+            },
+            {
+                name: "PC Portable Pro",
+                price: 1600,
+                image: "images/PC Portable.png",
+                category: "Ordinateurs",
+                description: "Un ordinateur portable pour le travail."
+            },
+            {
+                name: "Samsung Galaxy Z Flip6",
+                price: 3499,
+                image: "images/Samsung Galaxy Z Flip6.webp",
+                category: "Smartphones",
+                description: "Un smartphone pliable Samsung."
+            },
+            {
+                name: "iPhone 12 - 256 Go",
+                price: 2750,
+                image: "images/iPhone 12.jpg",
+                category: "Smartphones",
+                description: "Un smartphone Apple avec 256 Go."
+            }
+        ];
+
+        // Récupérer le nom du produit depuis l'URL
+        const params = new URLSearchParams(window.location.search);
+        const productName = params.get("name");
+
+        const product = products.find(p => p.name === productName);
+
+        const productDetails = document.getElementById("productDetails");
+
+        // Afficher les détails du produit
+        if (product) {
+
+            productDetails.innerHTML = `
+                <div class="columns is-vcentered">
+                    <div class="column is-6">
+                        <figure class="image">
+                            <img src="${product.image}"
+                                alt="${product.name}"
+                                style="max-height:400px; object-fit:contain;">
+                        </figure>
+                    </div>
+
+                    <div class="column is-6">
+                        <p class="tag is-info">${product.category}</p>
+                        <h1 class="title is-2 mt-3">${product.name}</h1>
+                        <h2 class="title is-3 has-text-primary">
+                            ${product.price} DT
+                        </h2>
+                        <p class="mb-5">${product.description}</p>
+
+                        <button class="button is-primary"
+                            onclick="addToCart()">
+                            Ajouter au panier
+                        </button>
+
+                        <button class="button is-danger"
+                            onclick="addToFavorites()">
+                            ❤️ Ajouter aux favoris
+                        </button>
+                    </div>
+                </div>
+            `;
+
+        } else {
+
+            productDetails.innerHTML = `
+                <div class="notification is-danger">
+                    Produit introuvable !
+                </div>
+            `;
+
+        }
+
+        // Ajouter au panier
+        function addToCart() {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let existing = cart.find(p => p.name === product.name);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert("Produit ajouté au panier !");
+        }
+
+        // Ajouter aux favoris
+        function addToFavorites() {
+
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+            let existing = favorites.find(p => p.name === product.name);
+
+            if (existing) {
+                alert("Ce produit existe déjà dans vos favoris !");
+                return;
+            }
+
+            favorites.push({
+                name: product.name,
+                price: product.price,
+                image: product.image
+            });
+
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+
+            alert("Produit ajouté aux favoris !");
+        }
+
+        // Récupérer les avis du produit actuel
+        function getReviews() {
+
+            let allReviews =
+                JSON.parse(localStorage.getItem("reviews")) || {};
+
+            return allReviews[productName] || [];
+        }
+
+        // Afficher les avis
+        function displayReviews() {
+
+            let reviews = getReviews();
+
+            let reviewsList = document.getElementById("reviewsList");
+
+            if (reviews.length === 0) {
+
+                reviewsList.innerHTML = `
+                    <div class="notification is-light">
+                        Aucun avis pour ce produit.
+                    </div>
+                `;
+
+                return;
+            }
+
+            reviewsList.innerHTML = reviews.map(review => `
+                <div class="box">
+                    <p class="has-text-weight-bold">
+                        ${escapeHTML(review.name)}
+                    </p>
+
+                    <p class="has-text-warning">
+                        ${"⭐".repeat(review.rating)}
+                    </p>
+
+                    <p>${escapeHTML(review.comment)}</p>
+                </div>
+            `).join("");
+        }
+
+        // Protéger l'affichage du texte saisi
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, function(character) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[character];
+            });
+        }
+
+        // Enregistrer un nouvel avis
+        document.getElementById("reviewForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                if (!product) {
+                    alert("Produit introuvable !");
+                    return;
+                }
+
+                let name = document.getElementById("reviewName").value.trim();
+                let rating = Number(document.getElementById("reviewRating").value);
+                let comment = document.getElementById("reviewComment").value.trim();
+
+                if (!name || !rating || !comment) {
+                    alert("Veuillez remplir tous les champs !");
+                    return;
+                }
+
+                let allReviews =
+                    JSON.parse(localStorage.getItem("reviews")) || {};
+
+                if (!allReviews[productName]) {
+                    allReviews[productName] = [];
+                }
+
+                allReviews[productName].push({
+                    name: name,
+                    rating: rating,
+                    comment: comment
+                });
+
+                localStorage.setItem("reviews", JSON.stringify(allReviews));
+
+                document.getElementById("reviewForm").reset();
+
+                displayReviews();
+
+                alert("Votre avis a été ajouté avec succès !");
+            });
+
+        // Afficher les avis au chargement
+        if (product) {
+            displayReviews();
+        }
+
+    </script>
+
+</body>
+</html>

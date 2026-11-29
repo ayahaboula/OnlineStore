@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -30,6 +29,7 @@
                 <a class="navbar-item" href="products.html">Produits</a>
                 <a class="navbar-item" href="cart.html">Panier</a>
                 <a class="navbar-item" href="checkout.html">Commande</a>
+                <a class="navbar-item" href="favorites.html">❤️ Favoris</a>
                 <a class="navbar-item" href="portfolio.html">Portfolio</a>
             </div>
         </div>
@@ -84,16 +84,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="Montre Femme (1).webp" alt="Montre Femme">
+                                <img src="images/Montre Femme (1).webp" alt="Montre Femme">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">Montre Femme</h3>
-                            <p class="has-text-weight-bold">90 DT</p>
+                            <p class="has-text-weight-bold mb-3">90 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('Montre Femme', 90)">
+                                onclick="addToCart('Montre Femme', 90)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="Montre Femme"
+                                data-price="90"
+                                data-image="images/Montre Femme (1).webp"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=Montre%20Femme"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -103,16 +118,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="Montre homme.jpg" alt="Montre Homme">
+                                <img src="images/Montre homme.jpg" alt="Montre Homme">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">Montre Homme</h3>
-                            <p class="has-text-weight-bold">110 DT</p>
+                            <p class="has-text-weight-bold mb-3">110 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('Montre Homme', 110)">
+                                onclick="addToCart('Montre Homme', 110)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="Montre Homme"
+                                data-price="110"
+                                data-image="images/Montre homme.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=Montre%20Homme"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -122,16 +152,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="PC Gaming.jpg" alt="PC Gaming">
+                                <img src="images/PC Gaming.jpg" alt="PC Gaming">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">PC Gaming</h3>
-                            <p class="has-text-weight-bold">4000 DT</p>
+                            <p class="has-text-weight-bold mb-3">4000 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('PC Gaming', 4000)">
+                                onclick="addToCart('PC Gaming', 4000)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="PC Gaming"
+                                data-price="4000"
+                                data-image="images/PC Gaming.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Gaming"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -141,16 +186,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="PC Gaming (2).jpg" alt="PC Gaming Pro">
+                                <img src="images/PC Gaming (2).jpg" alt="PC Gaming Pro">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">PC Gaming Pro</h3>
-                            <p class="has-text-weight-bold">3500 DT</p>
+                            <p class="has-text-weight-bold mb-3">3500 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('PC Gaming Pro', 3500)">
+                                onclick="addToCart('PC Gaming Pro', 3500)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="PC Gaming Pro"
+                                data-price="3500"
+                                data-image="images/PC Gaming (2).jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Gaming%20Pro"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -160,16 +220,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="PC Portable.jpg" alt="PC Portable">
+                                <img src="images/PC Portable.jpg" alt="PC Portable">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">PC Portable</h3>
-                            <p class="has-text-weight-bold">1750 DT</p>
+                            <p class="has-text-weight-bold mb-3">1750 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('PC Portable', 1750)">
+                                onclick="addToCart('PC Portable', 1750)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="PC Portable"
+                                data-price="1750"
+                                data-image="images/PC Portable.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Portable"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -179,16 +254,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="PC Portable.png" alt="PC Portable Pro">
+                                <img src="images/PC Portable.png" alt="PC Portable Pro">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">PC Portable Pro</h3>
-                            <p class="has-text-weight-bold">1600 DT</p>
+                            <p class="has-text-weight-bold mb-3">1600 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('PC Portable Pro', 1600)">
+                                onclick="addToCart('PC Portable Pro', 1600)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="PC Portable Pro"
+                                data-price="1600"
+                                data-image="images/PC Portable.png"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Portable%20Pro"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -198,16 +288,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="Samsung Galaxy Z Flip6.webp" alt="Samsung Galaxy Z Flip6">
+                                <img src="images/Samsung Galaxy Z Flip6.webp" alt="Samsung Galaxy Z Flip6">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">Samsung Galaxy Z Flip6</h3>
-                            <p class="has-text-weight-bold">3499 DT</p>
+                            <p class="has-text-weight-bold mb-3">3499 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('Samsung Galaxy Z Flip6', 3499)">
+                                onclick="addToCart('Samsung Galaxy Z Flip6', 3499)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="Samsung Galaxy Z Flip6"
+                                data-price="3499"
+                                data-image="images/Samsung Galaxy Z Flip6.webp"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=Samsung%20Galaxy%20Z%20Flip6"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -217,16 +322,31 @@
                     <div class="card">
                         <div class="card-image">
                             <figure class="image is-4by3">
-                                <img src="iPhone 12.jpg" alt="iPhone 12">
+                                <img src="images/iPhone 12.jpg" alt="iPhone 12">
                             </figure>
                         </div>
+
                         <div class="card-content has-text-centered">
                             <h3 class="title is-5">iPhone 12 - 256 Go</h3>
-                            <p class="has-text-weight-bold">2750 DT</p>
+                            <p class="has-text-weight-bold mb-3">2750 DT</p>
+
                             <button class="button is-primary is-fullwidth"
-                            onclick="addToCart('iPhone 12 - 256 Go', 2750)">
+                                onclick="addToCart('iPhone 12 - 256 Go', 2750)">
                                 Ajouter au panier
                             </button>
+
+                            <button class="button is-light is-fullwidth mt-2 favorite-btn"
+                                data-name="iPhone 12 - 256 Go"
+                                data-price="2750"
+                                data-image="images/iPhone 12.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=iPhone%2012%20-%20256%20Go"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -273,6 +393,66 @@
             alert("Produit ajouté au panier !");
         }
 
+        // Ajouter ou retirer un produit des favoris
+        function toggleFavorite(button) {
+
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+            let name = button.dataset.name;
+
+            let existingProduct = favorites.find(
+                product => product.name === name
+            );
+
+            if (existingProduct) {
+
+                favorites = favorites.filter(
+                    product => product.name !== name
+                );
+
+                alert("Produit retiré des favoris !");
+
+            } else {
+
+                favorites.push({
+                    name: name,
+                    price: Number(button.dataset.price),
+                    image: button.dataset.image
+                });
+
+                alert("Produit ajouté aux favoris !");
+            }
+
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+
+            updateFavoriteButtons();
+        }
+
+        // Mettre à jour les boutons favoris
+        function updateFavoriteButtons() {
+
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+            document.querySelectorAll(".favorite-btn").forEach(button => {
+
+                let name = button.dataset.name;
+
+                let isFavorite = favorites.some(
+                    product => product.name === name
+                );
+
+                if (isFavorite) {
+                    button.innerHTML = "❤️ Ajouté aux favoris";
+                    button.classList.remove("is-light");
+                    button.classList.add("is-danger");
+                } else {
+                    button.innerHTML = "🤍 Ajouter aux favoris";
+                    button.classList.remove("is-danger");
+                    button.classList.add("is-light");
+                }
+            });
+        }
+
         // Recherche et filtrage des produits
         function filterProducts() {
 
@@ -308,6 +488,9 @@
             document.getElementById("noResults").style.display =
                 count === 0 ? "block" : "none";
         }
+
+        // Actualiser les favoris au chargement
+        updateFavoriteButtons();
 
     </script>
 
