@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Produits - TechStore</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar is-dark">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="index.html">
+                <strong>TechStore</strong>
+            </a>
+        </div>
+
+        <div class="navbar-menu is-active">
+            <div class="navbar-end">
+                <a class="navbar-item" href="index.html">Accueil</a>
+                <a class="navbar-item" href="products.html">Produits</a>
+                <a class="navbar-item" href="cart.html">Panier</a>
+                <a class="navbar-item" href="checkout.html">Commande</a>
+            </div>
+        </div>
+        <a class="navbar-item" href="portfolio.html">Portfolio</a>
+        <div class="navbar-end"></div>
+    </nav>
+
+    <!-- TITRE -->
+    <section class="section">
+        <div class="container">
+
+            <h1 class="title has-text-centered">
+                Nos Produits
+            </h1>
+
+            <p class="subtitle has-text-centered">
+                Découvrez notre collection de produits électroniques
+            </p>
+
+            <!-- PRODUITS -->
+            <div class="columns is-multiline">
+
+                <!-- 1 Montre Femme -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/Montre Femme (1).webp"
+                                     alt="Montre Femme">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">Montre Femme</h2>
+                            <p class="price">90 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('Montre Femme', 90)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 Montre Homme -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/Montre homme.jpg"
+                                     alt="Montre Homme">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">Montre Homme</h2>
+                            <p class="price">110 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('Montre Homme', 110)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 PC Gaming -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/PC Gaming.jpg"
+                                     alt="PC Gaming">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">PC Gaming</h2>
+                            <p class="price">4000 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('PC Gaming', 4000)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 PC Gaming Pro -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/PC Gaming (2).jpg"
+                                     alt="PC Gaming Pro">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">PC Gaming Pro</h2>
+                            <p class="price">3500 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('PC Gaming Pro', 3500)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 PC Portable -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/PC Portable.jpg"
+                                     alt="PC Portable">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">PC Portable</h2>
+                            <p class="price">1750 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('PC Portable', 1750)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 PC Portable Pro -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/PC Portable.png"
+                                     alt="PC Portable Pro">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">PC Portable Pro</h2>
+                            <p class="price">1600 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('PC Portable Pro', 1600)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7 Samsung -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/Samsung Galaxy Z Flip6.webp"
+                                     alt="Samsung Galaxy Z Flip6">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">Samsung Galaxy Z Flip6</h2>
+                            <p class="price">3499 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('Samsung Galaxy Z Flip6', 3499)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 iPhone -->
+                <div class="column is-one-quarter">
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/iPhone 12.jpg"
+                                     alt="iPhone 12">
+                            </figure>
+                        </div>
+                        <div class="card-content has-text-centered">
+                            <h2 class="title is-5">iPhone 12 - 256 Go</h2>
+                            <p class="price">2750 DT</p>
+                            <button class="button is-primary"
+                                onclick="addToCart('iPhone 12 - 256 Go', 2750)">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <p>
+                © 2026 <strong>TechStore</strong> - Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function addToCart(name, price) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let product = cart.find(item => item.name === name);
+
+            if (product) {
+                product.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert("Produit ajouté au panier !");
+        }
+    </script>
+
+</body>
+</html>

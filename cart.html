@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechStore - Panier</title>
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar is-dark">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="index.html">
+                <strong>TechStore</strong>
+            </a>
+        </div>
+
+        <div class="navbar-menu is-active">
+            <div class="navbar-end">
+                <a class="navbar-item" href="index.html">Accueil</a>
+                <a class="navbar-item" href="products.html">Produits</a>
+                <a class="navbar-item" href="cart.html">Panier</a>
+                <a class="navbar-item" href="checkout.html">Commande</a>
+            </div>
+        </div>
+        <a class="navbar-item" href="portfolio.html">Portfolio</a>
+        <div class="navbar-end"></div>
+    </nav>
+
+    <!-- Shopping Cart -->
+    <section class="section">
+        <div class="container">
+
+            <h1 class="title has-text-centered">
+                Mon Panier
+            </h1>
+
+            <div id="cart-items"></div>
+
+            <div class="box">
+                <h2 class="title is-4">
+                    Total : <span id="total">0</span> DT
+                </h2>
+
+                <a href="checkout.html" class="button is-primary">
+                    Passer la commande
+                </a>
+
+                <button class="button is-danger"
+                        onclick="clearCart()">
+                    Vider le panier
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            © 2026 TechStore - Tous droits réservés.
+        </div>
+    </footer>
+
+    <script>
+
+        function displayCart() {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let container = document.getElementById("cart-items");
+
+            let total = 0;
+
+            container.innerHTML = "";
+
+            if (cart.length === 0) {
+                container.innerHTML =
+                    "<p class='notification is-warning'>Votre panier est vide.</p>";
+            }
+
+            cart.forEach((product, index) => {
+
+                let subtotal = product.price * product.quantity;
+
+                total += subtotal;
+
+                container.innerHTML += `
+                    <div class="box">
+                        <h3 class="title is-5">${product.name}</h3>
+
+                        <p>Prix : ${product.price} DT</p>
+
+                        <p>Quantité : ${product.quantity}</p>
+
+                        <p>Sous-total : ${subtotal} DT</p>
+
+                        <button class="button is-danger is-small"
+                        onclick="removeProduct(${index})">
+                            Supprimer
+                        </button>
+                    </div>
+                `;
+            });
+
+            document.getElementById("total").textContent = total;
+        }
+
+        function removeProduct(index) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.splice(index, 1);
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            displayCart();
+        }
+
+        function clearCart() {
+
+            localStorage.removeItem("cart");
+
+            displayCart();
+        }
+
+        displayCart();
+
+    </script>
+
+</body>
+</html>
